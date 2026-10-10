@@ -356,6 +356,12 @@ if(NOT EMSCRIPTEN)
         PRIVATE
             gr4cp_cli
     )
+
+    target_link_options(gr4cp_cli_exec
+        PRIVATE
+	-Wl,--copy-dt-needed-entries
+    )
+
 endif()
 
 if(ENABLE_TESTING)
@@ -401,6 +407,11 @@ if(NOT EMSCRIPTEN)
             Threads::Threads
     )
 
+    target_link_options(gr4cp_core_test
+        PRIVATE
+	-Wl,--copy-dt-needed-entries
+    )
+
     if(GR4CP_HAVE_GNURADIO4)
         gtest_discover_tests(gr4cp_core_test PROPERTIES ENVIRONMENT "${_gr4cp_test_env}")
     else()
@@ -417,6 +428,11 @@ if(NOT EMSCRIPTEN)
             gr4cp_core
             GTest::gtest_main
             Threads::Threads
+    )
+
+    target_link_options(gr4cp_http_test
+        PRIVATE
+	-Wl,--copy-dt-needed-entries
     )
 
     if(GR4CP_HAVE_GNURADIO4)
@@ -440,6 +456,11 @@ if(NOT EMSCRIPTEN)
     target_compile_definitions(gr4cp_cli_test
         PRIVATE
             GR4CP_CLI_EXECUTABLE="$<TARGET_FILE:gr4cp_cli_exec>"
+    )
+
+    target_link_options(gr4cp_cli_test
+        PRIVATE
+	-Wl,--copy-dt-needed-entries
     )
 
     if(GR4CP_HAVE_GNURADIO4)
